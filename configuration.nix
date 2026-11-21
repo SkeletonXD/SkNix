@@ -70,7 +70,7 @@
       enable = true;
       checkReversePath = false;
       allowedTCPPorts = [25565];
-      # allowedUDPPorts = [47584 51822];
+      allowedUDPPorts = [25565];
     };
   };
   #-------------[LOCALE]--------------------------------------------------------
