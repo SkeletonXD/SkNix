@@ -196,6 +196,7 @@
       };
     };
   };
+  hardware.nvidia.nvidiaSettings = false;
   #-------------[SYSTEM]--------------------------------------------------------
   system = {
     stateVersion = "25.11";
