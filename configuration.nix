@@ -73,6 +73,7 @@
       allowedUDPPorts = [25565];
     };
   };
+  services.netbird.enable = true;
   #-------------[LOCALE]--------------------------------------------------------
   time.timeZone = "Europe/Moscow";
   time.hardwareClockInLocalTime = true;
@@ -108,11 +109,6 @@
                 "com.vysp3r.ProtonPlus" "org.vinegarhq.Sober"
                 "moe.launcher.an-anime-game-launcher" ];
     };
-    udev.packages = with pkgs; [ hplipWithPlugin ];
-    udev.extraRules = ''
-      # Ручной перехват и загрузка прошивки из состава hplipWithPlugin для HP LaserJet P1005
-      SUBSYSTEM=="usb", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="3d17", ACTION=="add", RUN+="${pkgs.bash}/bin/bash -c '${pkgs.gzip}/bin/zcat ${pkgs.hplipWithPlugin}/share/hplip/data/firmware/hp_laserjet_p1005.fw.gz | lp -d HP-LaserJet-P1005 -o raw'"
-    '';
     printing = {
       enable = true;
       drivers = with pkgs; [ hplipWithPlugin ];
