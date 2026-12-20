@@ -65,9 +65,10 @@
     wireguard.enable = true;
     networkmanager.enable = true;
     nameservers = [ "1.1.1.1" "8.8.8.8" ];
-    # wg-quick.interfaces.zhurman.configFile = "/etc/nixos/Zhurman.conf";
+    # wg-quick.interfaces.zhurman.configFile = "/etc/nixos/Zhurman.conf"
     firewall = {
       enable = true;
+      trustedInterfaces = [ "wt0" ];
       checkReversePath = false;
       allowedTCPPorts = [25565];
       allowedUDPPorts = [25565];
