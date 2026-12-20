@@ -90,10 +90,6 @@
       enable = true;
       nssmdns4 = true;
       openFirewall = true;
-      publish = {
-        enable = true;
-        userServices = true;
-      };
     };
     openssh.enable = true;
     iperf3 = {
@@ -124,9 +120,9 @@
     enable = true;
     videoDrivers = [ "nvidia" ];
     windowManager.hypr.enable = true;
-    desktopManager.cinnamon.enable = true;
     xkb = {layout = "us,ru"; options = "grp:win_space_toggle";};
   };
+  services.desktopManager.cinnamon.enable = true;
   services.displayManager.ly.enable = true;
   services.picom = {
     enable = true;
