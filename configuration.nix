@@ -1,4 +1,4 @@
-{pkgs, inputs,  ... }:
+{ pkgs, inputs, ... }:
 
 {
   #----------[NIX CONFIGURATION]------------------------------------------------
@@ -6,15 +6,29 @@
     allowUnfree = true;
     nvidia.acceptLicense = true;
   };
-  nix.settings = {
-    experimental-features = [ "nix-command" "flakes" ];
+  nix = {
+    settings = {
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+      auto-optimise-store = true;
+    };
+    gc = {
+      automatic = true;
+      dates = "daily";
+      options = "--delete-older-than 7d";
+    };
+    package = pkgs.lix;
   };
-  nix.package = pkgs.lix;
-  
+
   #---------------[BOOT]--------------------------------------------------------
   boot = {
     kernelPackages = pkgs.linuxPackages_xanmod;
-    tmp = {useTmpfs = true; cleanOnBoot = true;};
+    tmp = {
+      useTmpfs = true;
+      cleanOnBoot = true;
+    };
     loader.timeout = 5;
     loader.grub = {
       enable = true;
@@ -43,7 +57,9 @@
   time.timeZone = "Europe/Moscow";
   time.hardwareClockInLocalTime = true;
   i18n.defaultLocale = "ru_RU.UTF-8";
-  i18n.extraLocaleSettings = { LC_TIME = "en_US.UTF-8"; };
+  i18n.extraLocaleSettings = {
+    LC_TIME = "en_US.UTF-8";
+  };
   console = {
     font = "cyr-sun16";
     useXkbConfig = true;
@@ -56,10 +72,14 @@
       enable = true;
       uninstallUnmanaged = true;
       update.onActivation = true;
-      packages = ["app.zen_browser.zen"
-                "net.davidotek.pupgui2" "com.usebottles.bottles"
-                "com.vysp3r.ProtonPlus" "org.vinegarhq.Sober"
-                "moe.launcher.an-anime-game-launcher" ];
+      packages = [
+        "app.zen_browser.zen"
+        "net.davidotek.pupgui2"
+        "com.usebottles.bottles"
+        "com.vysp3r.ProtonPlus"
+        "org.vinegarhq.Sober"
+        "moe.launcher.an-anime-game-launcher"
+      ];
     };
     udisks2.enable = true;
   };
@@ -68,7 +88,10 @@
     enable = true;
     videoDrivers = [ "nvidia" ];
     windowManager.hypr.enable = true;
-    xkb = {layout = "us,ru"; options = "grp:win_space_toggle";};
+    xkb = {
+      layout = "us,ru";
+      options = "grp:win_space_toggle";
+    };
   };
   services.desktopManager.cinnamon.enable = true;
   services.displayManager.ly.enable = true;
@@ -88,19 +111,29 @@
     };
   };
   environment.variables = {
-    __GLX_VENDOR_LIBRARY_NAME="nvidia";
+    __GLX_VENDOR_LIBRARY_NAME = "nvidia";
   };
-  
+
   #-------------[AUDIO]---------------------------------------------------------
   services.pipewire = {
     enable = true;
     pulse.enable = true;
   };
   #------------[SOFTWARE]-------------------------------------------------------
-  xdg.portal = {enable = true; extraPortals = [ pkgs.xdg-desktop-portal-gtk ];};
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  };
   xdg.portal.configPackages = [ pkgs.gnome-session ];
-  environment.systemPackages = with pkgs; [ simple-scan 
-    helix kitty obsidian ffmpeg-headless ayugram-desktop git tmux
+  environment.systemPackages = with pkgs; [
+    simple-scan
+    helix
+    kitty
+    obsidian
+    ffmpeg-headless
+    ayugram-desktop
+    git
+    tmux
     inputs.elyprism.packages.${stdenv.hostPlatform.system}.default
     onlyoffice-desktopeditors
   ];
@@ -123,12 +156,19 @@
     };
     thunar = {
       enable = true;
-      plugins = with pkgs; [ thunar-archive-plugin thunar-vcs-plugin
-                             thunar-media-tags-plugin thunar-volman];
+      plugins = with pkgs; [
+        thunar-archive-plugin
+        thunar-vcs-plugin
+        thunar-media-tags-plugin
+        thunar-volman
+      ];
     };
     firejail.enable = true;
     gamemode.enable = true;
-    gnupg.agent = { enable = true; enableSSHSupport = true; };
+    gnupg.agent = {
+      enable = true;
+      enableSSHSupport = true;
+    };
     fish.enable = true;
   };
   hardware.nvidia.nvidiaSettings = false;
@@ -137,4 +177,3 @@
     stateVersion = "25.11";
   };
 }
-
