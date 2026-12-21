@@ -2,15 +2,13 @@
 {
   users.users.skeletonxd = {
     isNormalUser = true;
-    shell = pkgs.zsh;
-    extraGroups = [ "wheel" "audio" "kvm" "video" "render" "bluetooth"
-                    "libvirtd" "input" "scanner" "lp" ];
+    shell = pkgs.fish;
+    extraGroups = [ "wheel" "audio" "video" "render" "bluetooth" "input" ];
   };
 
   home-manager.users.skeletonxd = {pkgs, ...}: {    
     programs = {
       helix = {
-        enable = true;
         defaultEditor = true;
         extraConfig = "theme = \"zed_onedark\"";
       };
@@ -22,16 +20,6 @@
           dynamic_background_opacity = true;
         };
       };
-    };
-  
-    systemd.user.services."mount-ramdisk-downloads" = {
-      Unit = { Description = "Mount downloads to tmp"; };
-      Service = {
-        Type = "oneshot";
-        ExecStart = "/bin/sh -c '${pkgs.coreutils}/bin/ln -sf $(${pkgs.coreutils}/bin/mktemp -d /tmp/downloads-XXXXXXXXX) /home/skeletonxd/Загрузки'";
-        RemainAfterExit = true;
-      };
-      Install = { WantedBy = [ "default.target" ]; };
     };
 
     xdg.configFile."hypr/hypr.conf".text = ''

@@ -1,4 +1,4 @@
-{ lib, pkgs, inputs,  ... }:
+{pkgs, inputs,  ... }:
 
 {
   #----------[NIX CONFIGURATION]------------------------------------------------
@@ -8,17 +8,6 @@
   };
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
-    substituters = [
-      "https://cache.nixos.org"
-      # "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
-    ];
-    trusted-substituters = [
-      "https://cache.nixos.org/"
-      # "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
-    ];
-    trusted-public-keys = [
-      # "mirrors.tuna.tsinghua.edu.cn:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-    ];
   };
   nix.package = pkgs.lix;
   
@@ -33,45 +22,20 @@
       timeoutStyle = "menu";
       configurationLimit = 10;
       memtest86.enable = true;
-      useOSProber = true;
     };
   };
-  #-----------[OPTIMISATIONS]---------------------------------------------------
-  # systemd.services.wg-quick-zhurman = {
-  #   wantedBy = lib.mkForce [ "graphical.target" ];
-  #   after = [ "graphical.target" "NetworkManager.service" ];
-  # };
   #-------------[SECURITY]------------------------------------------------------
   security = {
     polkit.enable = true;
     rtkit.enable = true;
   };
-  services.clamav = {
-    updater.enable = true; updater.interval = "hourly"; scanner.enable = false;
-    fangfrisch.enable = true; fangfrisch.interval = "daily";
-    daemon.enable = true; clamonacc.enable = false;
-  };
-  virtualisation = {
-    libvirtd = {
-      enable = true;
-      qemu.vhostUserPackages = with pkgs; [ virtiofsd ];
-      qemu.swtpm.enable = true;
-    };
-    spiceUSBRedirection.enable = true;
-  };
   #-------------[NETWORK]-------------------------------------------------------
   networking = {
     hostName = "SKNix";
-    wireguard.enable = true;
     networkmanager.enable = true;
-    nameservers = [ "1.1.1.1" "8.8.8.8" ];
-    # wg-quick.interfaces.zhurman.configFile = "/etc/nixos/Zhurman.conf"
     firewall = {
       enable = true;
       trustedInterfaces = [ "wt0" ];
-      checkReversePath = false;
-      allowedTCPPorts = [25565];
-      allowedUDPPorts = [25565];
     };
   };
   services.netbird.enable = true;
@@ -87,16 +51,7 @@
   #------------[SERVICES]-------------------------------------------------------
   services = {
     cinnamon.apps.enable = true;
-    avahi = {
-      enable = true;
-      nssmdns4 = true;
-      openFirewall = true;
-    };
     openssh.enable = true;
-    iperf3 = {
-      enable = true;
-      openFirewall = true;
-    };
     flatpak = {
       enable = true;
       uninstallUnmanaged = true;
@@ -105,14 +60,6 @@
                 "net.davidotek.pupgui2" "com.usebottles.bottles"
                 "com.vysp3r.ProtonPlus" "org.vinegarhq.Sober"
                 "moe.launcher.an-anime-game-launcher" ];
-    };
-    printing = {
-      enable = true;
-      drivers = with pkgs; [ hplipWithPlugin ];
-      listenAddresses = [ "localhost:631" "192.168.0.2:631" ];
-      allowFrom = [ "all" ];
-      browsing = true;
-      openFirewall = true;
     };
     udisks2.enable = true;
   };
@@ -141,8 +88,6 @@
     };
   };
   environment.variables = {
-    #VK_ICD_FILENAMES = "/run/opengl-driver/share/vulkan/icd.d/nvidia_icd.x86_64.json:/run/opengl-driver-32/share/vulkan/icd.d/nvidia_icd.i686.json";
-    #__EGL_VENDOR_LIBRARY_FILENAMES = "/run/opengl-driver/share/glvnd/egl_vendor.d/10_nvidia.json:/run/opengl-driver/share/egl/egl_external_platform.d/10_nvidia_wayland.json";
     __GLX_VENDOR_LIBRARY_NAME="nvidia";
   };
   
@@ -155,8 +100,8 @@
   xdg.portal = {enable = true; extraPortals = [ pkgs.xdg-desktop-portal-gtk ];};
   xdg.portal.configPackages = [ pkgs.gnome-session ];
   environment.systemPackages = with pkgs; [ simple-scan 
-    tree helix kitty obsidian ffmpeg-headless ayugram-desktop git zellij
-    inputs.elyprism.packages.${stdenv.hostPlatform.system}.default nixd nixfmt
+    helix kitty obsidian ffmpeg-headless ayugram-desktop git tmux
+    inputs.elyprism.packages.${stdenv.hostPlatform.system}.default
     onlyoffice-desktopeditors
   ];
   home-manager.useGlobalPkgs = true;
@@ -181,21 +126,10 @@
       plugins = with pkgs; [ thunar-archive-plugin thunar-vcs-plugin
                              thunar-media-tags-plugin thunar-volman];
     };
-    starship.enable = true;
     firejail.enable = true;
     gamemode.enable = true;
-    virt-manager.enable = true;
     gnupg.agent = { enable = true; enableSSHSupport = true; };
-    zsh = {
-      enable = true; enableCompletion = true; enableBashCompletion = true;
-      autosuggestions.enable = true; syntaxHighlighting.enable = true;
-      ohMyZsh = { enable = true; theme = "darkblood"; };
-      shellAliases = {
-        # # switch = "sudo nixos-rebuild switch --flake /etc/nixos#";
-        # switch-on-boot = "sudo nixos-rebuild boot --flake /etc/nixos#";
-        # test-switch = "sudo nixos-rebuild test --flake /etc/nixos#";
-      };
-    };
+    fish.enable = true;
   };
   hardware.nvidia.nvidiaSettings = false;
   #-------------[SYSTEM]--------------------------------------------------------

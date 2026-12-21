@@ -2,14 +2,12 @@
 {
   users.users.miraruen = {
     isNormalUser = true;
-    shell = pkgs.zsh;
-    extraGroups = [ "audio" "kvm" "video" "render" "bluetooth"
-                    "libvirtd" "input" "scanner" "lp" ];
+    shell = pkgs.fish;
+    extraGroups = [ "audio" "video" "render" "bluetooth" "input" ];
   };
   home-manager.users.miraruen = {...}: {    
     programs = {
       helix = {
-        enable = true;
         defaultEditor = true;
         extraConfig = "theme = \"zed_onedark\"";
       };
