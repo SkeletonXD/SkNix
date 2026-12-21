@@ -128,7 +128,6 @@
   };
   xdg.portal.configPackages = [ pkgs.gnome-session ];
   environment.systemPackages = with pkgs; [
-    simple-scan
     helix
     kitty
     obsidian
