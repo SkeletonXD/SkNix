@@ -9,23 +9,30 @@
     };
     elyprism = {
       url = "github:ElyPrismLauncher/Launcher";
-      inputs.nixpkgs.follows =  "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
   };
 
-  outputs = { self, nixpkgs, home-manager, nix-flatpak,  ... }: {
-    nixosConfigurations.SKNix = nixpkgs.lib.nixosSystem {
-      specialArgs = { inputs=self.inputs; };
-      modules = [
-        home-manager.nixosModules.home-manager
-        nix-flatpak.nixosModules.nix-flatpak
-        ./hardware-configuration.nix
-        ./configuration.nix
-        ./skeletonxd.nix
-        ./miraruen.nix
-      ];
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      nix-flatpak,
+      ...
+    }:
+    {
+      nixosConfigurations.SKNix = nixpkgs.lib.nixosSystem {
+        specialArgs = {
+          inputs = self.inputs;
+        };
+        modules = [
+          home-manager.nixosModules.home-manager
+          nix-flatpak.nixosModules.nix-flatpak
+          ./configuration.nix
+        ];
+      };
+      nixosConfigurations.default = self.nixosConfigurations.SKNix;
     };
-    nixosConfigurations.default = self.nixosConfigurations.SKNix;
-  };
 }

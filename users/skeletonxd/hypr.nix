@@ -1,32 +1,7 @@
-{pkgs, ...}:
+{ pkgs, ... }:
+
 {
-  users.users.skeletonxd = {
-    isNormalUser = true;
-    shell = pkgs.fish;
-    openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEu8GARqYQ9NiCuWrA8ObCnGLhVpiMj44t0+7AtBDlTe phone"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDWNuH010HhpeVi0FxJmkaREvS3OHRbcfyGKaxsmR9Ml sarkslaptop"
-    ];
-    extraGroups = [ "wheel" "audio" "video" "render" "bluetooth" "input" ];
-  };
-
-  home-manager.users.skeletonxd = {pkgs, ...}: {    
-    programs = {
-      helix = {
-        defaultEditor = true;
-        extraConfig = "theme = \"zed_onedark\"";
-      };
-
-      kitty = {
-        enable = true;
-        settings = {
-          background_opacity = "0.4";   
-          dynamic_background_opacity = true;
-        };
-      };
-    };
-
-    xdg.configFile."hypr/hypr.conf".text = ''
+  xdg.configFile."hypr/hypr.conf".text = ''
 # ---------- [GENERAL] ---------------------------------------------------------
 gaps_in=5
 border_size=1
@@ -154,7 +129,5 @@ exec-once=app.zen_browser.zen
 exec-once=${pkgs.lib.getExe pkgs.xss-lock} -l -- env XSECURELOCK_PASSWORD_PROMPT=time_hex XSECURELOCK_AUTH_SOUNDS=1 XSECURELOCK_SHOW_KEYBOARD_LAYOUT=0 ${pkgs.lib.getExe pkgs.xsecurelock}
 exec=${pkgs.lib.getExe pkgs.xrandr} --output VGA-0 --mode 1680x1050 --pos 0x30 --rotate normal --output DVI-D-0 --off --output HDMI-0 --primary --mode 1920x1080 --pos 1680x0 --rotate normal
 exec=${pkgs.lib.getExe pkgs.feh} --bg-center ~/Изображения/2.png ~/Изображения/1.png
-      '';
-    home.stateVersion = "25.11"  ;
-  };
+  '';
 }
