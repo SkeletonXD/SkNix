@@ -13,13 +13,13 @@
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/5afe0695-7bb4-4c67-bf1e-2dfdc7f65759";
       fsType = "btrfs";
-      options = [ "subvol=nixroot" "compress=zstd" "noatime" ];
+      options = [ "subvol=nixroot" "compress=zstd" "noatime" "autodefrag" ];
     };
 
   fileSystems."/nix" =
     { device = "/dev/disk/by-uuid/5afe0695-7bb4-4c67-bf1e-2dfdc7f65759";
       fsType = "btrfs";
-      options = [ "subvol=nix" "compress=zstd" "noatime"];
+      options = [ "subvol=nix" "compress=zstd" "noatime" "autodefrag"];
     };
 
   swapDevices = [ ];
