@@ -24,7 +24,6 @@
 
   #---------------[BOOT]--------------------------------------------------------
   boot = {
-    kernelPackages = pkgs.linuxPackages_xanmod;
     tmp = {
       useTmpfs = true;
       cleanOnBoot = true;
