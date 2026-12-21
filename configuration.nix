@@ -66,7 +66,14 @@
   #------------[SERVICES]-------------------------------------------------------
   services = {
     cinnamon.apps.enable = true;
-    openssh.enable = true;
+    openssh = {
+      enable = true;
+      settings = {
+        KbdInteractiveAuthentication = false;
+        PasswordAuthentication = false;
+        PermitRootLogin = "no";
+      };
+    };
     flatpak = {
       enable = true;
       uninstallUnmanaged = true;
@@ -109,10 +116,6 @@
       };
     };
   };
-  environment.variables = {
-    __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-  };
-
   #-------------[AUDIO]---------------------------------------------------------
   services.pipewire = {
     enable = true;

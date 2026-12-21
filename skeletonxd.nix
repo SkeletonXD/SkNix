@@ -3,6 +3,10 @@
   users.users.skeletonxd = {
     isNormalUser = true;
     shell = pkgs.fish;
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEu8GARqYQ9NiCuWrA8ObCnGLhVpiMj44t0+7AtBDlTe phone"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDWNuH010HhpeVi0FxJmkaREvS3OHRbcfyGKaxsmR9Ml sarkslaptop"
+    ];
     extraGroups = [ "wheel" "audio" "video" "render" "bluetooth" "input" ];
   };
 
