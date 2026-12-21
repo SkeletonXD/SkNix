@@ -45,6 +45,7 @@
     nvidia = {
       package = config.boot.kernelPackages.nvidiaPackages.legacy_470;
       modesetting.enable = true;
+      nvidiaSettings = false;
       powerManagement = {
         enable = false;
         finegrained = false;
