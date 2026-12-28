@@ -12,6 +12,6 @@
       timeoutStyle = "menu";
       configurationLimit = 10;
     };
-    kernelPackages = pkgs.linuxPackages_latest;
+    kernelPackages = pkgs.linuxPackages_7_3;
   };
 }
