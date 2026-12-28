@@ -37,7 +37,7 @@
   xdg.portal = {
     enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-    portal.configPackages = [ pkgs.gnome-session ];
+    configPackages = [ pkgs.gnome-session ];
   };
 
   home-manager.users.skeletonxd.imports = [
