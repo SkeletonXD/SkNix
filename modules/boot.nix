@@ -1,3 +1,4 @@
+{pkgs, ...}:
 {
   boot = {
     tmp = {
@@ -11,5 +12,6 @@
       timeoutStyle = "menu";
       configurationLimit = 10;
     };
+    kernelPackages = pkgs.linuxPackages_latest;
   };
 }
