@@ -23,6 +23,11 @@
     };
 
   swapDevices = [ ];
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 100;
+  };
   powerManagement.enable = true;
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   services.blueman.enable = true;
