@@ -1,6 +1,8 @@
 { pkgs, inputs, ... }:
 {
   environment.systemPackages = with pkgs; [
+    btop
+    tux-manager
     helix
     kitty
     obsidian
